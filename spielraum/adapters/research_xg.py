@@ -44,6 +44,15 @@ REPORTS = {
     "2627-10-s04-vfb": "en/bundesliga/news/schalke-vfb-stuttgart-match-report-highlights-matchday-10-40089",
     "2627-10-fca-m05": "de/bundesliga/news/fc-augsburg-1-fsv-mainz-05-spieltag-10-spielbericht-highlights-40099",
     "2627-10-svw-hsv": "de/bundesliga/news/sv-werder-bremen-hamburger-sv-spieltag-10-spielbericht-highlights-40102",
+    "2627-11-svw-bmg": "en/bundesliga/news/werder-bremen-borussia-monchengladbach-match-report-highlights-matchday-11-40169",
+    "2627-11-m05-fcu": "de/bundesliga/news/1-fsv-mainz-05-1-fc-union-berlin-spieltag-11-spielbericht-highlights-40182",
+    "2627-11-hsv-fcb": "de/bundesliga/news/hamburger-sv-fc-bayern-muenchen-spieltag-11-spielbericht-highlights-40181",
+    "2627-11-koe-elv": "de/bundesliga/news/1-fc-koeln-sv-elversberg-spieltag-11-spielbericht-highlights-40180",
+    "2627-11-scp-s04": "de/bundesliga/news/sc-paderborn-07-fc-schalke-04-spieltag-11-spielbericht-highlights-40183",
+    "2627-11-vfb-sge": "de/bundesliga/news/vfb-stuttgart-eintracht-frankfurt-spieltag-11-spielbericht-highlights-40193",
+    "2627-11-scf-rbl": "de/bundesliga/news/sport-club-freiburg-rb-leipzig-spieltag-11-spielbericht-highlights-40214",
+    "2627-11-tsg-fca": "de/bundesliga/news/tsg-hoffenheim-fc-augsburg-spieltag-11-spielbericht-highlights-40217",
+    "2627-11-bvb-b04": "de/bundesliga/news/borussia-dortmund-bayer-04-leverkusen-spieltag-11-spielbericht-highlights-40219",
 }
 
 
@@ -154,7 +163,7 @@ def import_reports(settings: Settings, matchday: int, *, seed_cache: bool = Fals
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--matchday", type=int, choices=(8, 9, 10), required=True)
+    parser.add_argument("--matchday", type=int, choices=sorted({int(key.split("-")[1]) for key in REPORTS}), required=True)
     parser.add_argument("--seed-understat-cache", action="store_true")
     args = parser.parse_args()
     print(json.dumps(import_reports(Settings.from_env(), args.matchday, seed_cache=args.seed_understat_cache), ensure_ascii=False))
